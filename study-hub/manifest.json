@@ -1,0 +1,19 @@
+{
+  "name": "Study Hub | STEM Notes & Formulas",
+  "short_name": "Study Hub",
+  "description": "High-yield STEM notes, formulas, and interactive quizzes for Mathematics, Physics, Chemistry, and Biology.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0e17",
+  "theme_color": "#0a0e17",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity", "reference"]
+}

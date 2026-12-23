@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Hub | Comprehensive STEM Notes for Students</title>
+  <meta name="description"
+    content="Access high-yield study notes, create custom summaries, take interactive STEM quizzes, and view mathematical formulas across Mathematics, Physics, Chemistry, and Biology.">
+
+  <!-- Modern Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- KaTeX for High-Performance Math & Formula Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Core Stylesheet & PWA Manifest -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta name="theme-color" content="#0a0e17">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header" id="mainHeader">
+    <div class="container nav-wrap">
+      <div class="brand" id="brandHome" title="Reset to Home">
+        <div class="brand-icon">📚</div>
+        <span>Study<span style="color: var(--accent-primary);">Hub</span></span>
+      </div>
+
+      <div class="header-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="globalSearchInput"
+          placeholder="Search formulas, concepts, or topics (e.g., 'derivatives', 'SN2', 'entropy')...">
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="btnOpenCreateNote" title="Write a Custom Note">
+          <span>➕</span>
+          <span>Create Note</span>
+        </button>
+        <button class="btn btn-outline" id="btnOpenQuiz" title="Start Self-Check Quiz Mode">
+          <span>🎯</span>
+          <span>Quiz Mode</span>
+        </button>
+        <button class="btn btn-outline" id="btnOpenCheatSheet" title="Open Formula Cheat Sheet">
+          <span>⚡</span>
+          <span>Formulas</span>
+        </button>
+        <button class="btn btn-outline" id="btnOpenBookmarks" title="View Saved Bookmarks">
+          <span>🔖</span>
+          <span>Saved</span>
+          <span class="bookmark-counter" id="bookmarkCount">0</span>
+        </button>
+        <a href="open-on-android.html" class="btn btn-outline" id="btnOpenAndroid" title="Open or Connect on Android Device" style="text-decoration: none; border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
+          <span>📱</span>
+          <span>Android Link</span>
+        </a>
+        <button class="btn-icon" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>✨</span>
+          <span>Structured STEM Notes for High School & College Students</span>
+        </div>
+        <h1 class="hero-title">
+          Master Complex Science & Math with <span class="gradient-text">Crystal-Clear Notes</span>
+        </h1>
+        <p class="hero-description">
+          Engineered for rapid understanding. High-yield formulas, step-by-step derivations, interactive self-checks,
+          custom note creation, and clean explanations across all 4 foundational STEM disciplines.
+        </p>
+
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+          <button class="btn btn-primary" onclick="document.getElementById('btnOpenCreateNote').click()">
+            <span>➕ Write Your Own Note</span>
+          </button>
+          <button class="btn btn-outline" onclick="document.getElementById('btnOpenQuiz').click()">
+            <span>🎯 Launch Quiz Center</span>
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">4</span>
+            <span class="stat-label">Core Disciplines</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="totalNotesStat">12+</span>
+            <span class="stat-label">Modules Available</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">LaTeX</span>
+            <span class="stat-label">Formula Precision</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Subject Mini-Cards -->
+      <div class="hero-subject-cards">
+        <div class="subject-mini-card math" data-filter="mathematics">
+          <div class="mini-icon">📐</div>
+          <h4>Mathematics</h4>
+          <p>Calculus, Linear Algebra, Integrals & Differential equations</p>
+        </div>
+        <div class="subject-mini-card physics" data-filter="physics">
+          <div class="mini-icon">⚡</div>
+          <h4>Physics</h4>
+          <p>Newtonian Mechanics, Maxwell Electromagnetism, Thermo</p>
+        </div>
+        <div class="subject-mini-card chemistry" data-filter="chemistry">
+          <div class="mini-icon">🧪</div>
+          <h4>Chemistry</h4>
+          <p>Orbital Hybridization, Reaction Mechanisms, Kinetics</p>
+        </div>
+        <div class="subject-mini-card biology" data-filter="biology">
+          <div class="mini-icon">🧬</div>
+          <h4>Biology</h4>
+          <p>Cellular Respiration, Molecular Genetics, Photosynthesis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search Toolbar -->
+  <section class="filter-toolbar" id="filterBar">
+    <div class="container filter-wrap">
+      <div class="subject-tabs" id="subjectTabContainer">
+        <button class="tab-btn active" data-subject="all">
+          <span>📚</span> All Subjects
+        </button>
+        <button class="tab-btn" data-subject="mathematics">
+          <span>📐</span> Mathematics
+        </button>
+        <button class="tab-btn" data-subject="physics">
+          <span>⚡</span> Physics
+        </button>
+        <button class="tab-btn" data-subject="chemistry">
+          <span>🧪</span> Chemistry
+        </button>
+        <button class="tab-btn" data-subject="biology">
+          <span>🧬</span> Biology
+        </button>
+      </div>
+
+      <div class="filter-controls">
+        <select class="custom-select" id="difficultyFilter" title="Filter by Academic Level">
+          <option value="all">All Difficulty Levels</option>
+          <option value="High School">High School / AP</option>
+          <option value="College">College / Undergraduate</option>
+        </select>
+
+        <select class="custom-select" id="sortFilter" title="Sort Notes">
+          <option value="recommended">Sort: Recommended</option>
+          <option value="readTime">Sort: Quickest Read</option>
+          <option value="title">Sort: Alphabetical</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Notes Catalog -->
+  <main class="catalog-section">
+    <div class="container">
+      <div class="catalog-header">
+        <h2 id="catalogHeading" style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 700;">
+          All Study Modules
+        </h2>
+        <span class="results-count" id="resultsCount">Showing notes</span>
+      </div>
+
+      <!-- Dynamic Grid of Note Cards -->
+      <div class="notes-grid" id="notesGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       Full Note Reader Modal
+       ========================================== -->
+  <div class="modal-overlay" id="readerOverlay" role="dialog" aria-modal="true">
+    <div class="reader-modal" id="readerModal">
+      <!-- Sticky Modal Topbar -->
+      <div class="reader-header">
+        <div class="reader-header-meta">
+          <span class="subject-badge" id="readerBadge">Mathematics</span>
+          <span class="read-time" id="readerReadTime">⏱️ 12 min read</span>
+        </div>
+        <div class="reader-actions">
+          <button class="btn btn-outline" id="btnCopyNoteLink" title="Copy Direct Link to This Note">
+            <span>🔗</span>
+            <span>Copy Link</span>
+          </button>
+          <button class="btn btn-outline" id="btnExportMarkdown" title="Download Note as Markdown (.md)">
+            <span>📥</span>
+            <span>Export .MD</span>
+          </button>
+          <button class="btn btn-outline" id="btnNarrateNote" title="Listen to Note Summary (Text-to-Speech)">
+            <span id="narrateIcon">🔊</span>
+            <span id="narrateText">Listen</span>
+          </button>
+          <button class="btn btn-outline" id="btnPrintNote" title="Print or Save as PDF">
+            <span>🖨️</span>
+            <span>Print</span>
+          </button>
+          <button class="btn btn-outline" id="btnBookmarkNote" title="Bookmark Note">
+            <span id="modalBookmarkIcon">🔖</span>
+            <span id="modalBookmarkText">Save</span>
+          </button>
+          <button class="btn-icon" id="btnCloseReader" title="Close Modal">✕</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Note Content -->
+      <div class="reader-body" id="readerBody">
+        <div class="reader-title-area">
+          <h2 class="reader-title" id="readerTitle">Title Placeholder</h2>
+          <p class="reader-subtitle" id="readerSubtitle">Subtitle Placeholder</p>
+          <div class="reader-submeta">
+            <span id="readerAuthor">👤 Author</span>
+            <span id="readerUpdated">📅 Last revised: 2026-03-01</span>
+            <span id="readerDifficulty">🎓 Level</span>
+          </div>
+        </div>
+
+        <!-- Key Takeaways Callout -->
+        <div class="callout-box" id="readerCalloutBox">
+          <div class="callout-title">
+            <span>💡</span>
+            <span>Core Takeaways & Quick Summary</span>
+          </div>
+          <ul class="callout-list" id="readerKeyTakeaways">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+
+        <!-- High-Yield Formulas Section -->
+        <div class="formulas-section" id="readerFormulasSection">
+          <h3 class="section-title">
+            <span>⚡</span> High-Yield Formulas & Definitions
+          </h3>
+          <div class="formulas-grid" id="readerFormulasGrid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Detailed Concept Explanation Blocks -->
+        <div id="readerContentBlocks">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Self-Assessment Flashcard Quiz -->
+        <div class="flashcards-section">
+          <h3 class="section-title">
+            <span>🎯</span> Active Recall: Self-Test Flashcards
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+            Click on any flashcard to reveal the model answer and verify your grasp of this topic.
+          </p>
+          <div class="flashcards-grid" id="readerFlashcardsGrid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Interactive Note Creator Modal
+       ========================================== -->
+  <div class="modal-overlay" id="creatorOverlay" role="dialog" aria-modal="true">
+    <div class="creator-modal">
+      <div class="reader-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.15rem;">
+          <span>📝</span>
+          <span>Create Custom Study Note</span>
+        </div>
+        <button class="btn-icon" id="btnCloseCreator">✕</button>
+      </div>
+
+      <form id="createNoteForm" class="creator-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="createSubject">Subject *</label>
+            <select id="createSubject" class="form-input" required>
+              <option value="mathematics">📐 Mathematics</option>
+              <option value="physics">⚡ Physics</option>
+              <option value="chemistry">🧪 Chemistry</option>
+              <option value="biology">🧬 Biology</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="createDifficulty">Difficulty Level</label>
+            <select id="createDifficulty" class="form-input">
+              <option value="High School / AP">High School / AP</option>
+              <option value="Undergraduate">Undergraduate / College</option>
+              <option value="Introductory">Introductory</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="createTitle">Note Title *</label>
+          <input type="text" id="createTitle" class="form-input" placeholder="e.g. Fourier Series & Harmonic Analysis"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="createSubtitle">Short Subtitle / Focus Area</label>
+          <input type="text" id="createSubtitle" class="form-input"
+            placeholder="e.g. Orthogonal functions, periodic coefficients, and spectral breakdown">
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="createTags">Tags (comma-separated)</label>
+            <input type="text" id="createTags" class="form-input" placeholder="e.g. Calculus, Waves, Harmonics">
+          </div>
+          <div class="form-group">
+            <label for="createReadTime">Estimated Read Time</label>
+            <input type="text" id="createReadTime" class="form-input" placeholder="e.g. 10 min read"
+              value="10 min read">
+          </div>
+        </div>
+
+        <!-- Formula with Live LaTeX Preview -->
+        <div class="form-group">
+          <label for="createFormulaLatex">
+            Key Formula (LaTeX) & Live Preview
+            <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 400;">(Type LaTeX syntax to test in
+              real-time)</span>
+          </label>
+          <div class="form-grid">
+            <input type="text" id="createFormulaLabel" class="form-input"
+              placeholder="Formula Label (e.g. General Fourier Series)">
+            <input type="text" id="createFormulaLatex" class="form-input"
+              placeholder="e.g. f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty a_n \cos(nx)">
+          </div>
+          <div class="live-latex-preview" id="liveFormulaPreview">
+            Formula preview will appear here...
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="createTakeaways">Key Takeaways (one per line)</label>
+          <textarea id="createTakeaways" class="form-input" rows="3"
+            placeholder="Point 1: Periodic decomposition into sines and cosines&#10;Point 2: Orthogonality allows isolation of coefficients"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="createContent">Detailed Notes Content</label>
+          <textarea id="createContent" class="form-input" rows="6"
+            placeholder="Explain the theoretical intuition, derivations, step-by-step problem-solving methods, and common exam pitfalls here..."></textarea>
+        </div>
+
+        <div class="creator-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelCreator">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save & Publish to Library</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Interactive Practice Quiz Modal
+       ========================================== -->
+  <div class="modal-overlay" id="quizOverlay" role="dialog" aria-modal="true">
+    <div class="quiz-modal">
+      <div class="reader-header">
+        <div style="display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 1.15rem;">
+          <span>🎯</span>
+          <span>STEM Self-Check Practice Center</span>
+        </div>
+        <button class="btn-icon" id="btnCloseQuiz">✕</button>
+      </div>
+
+      <!-- Quiz Subject Filters -->
+      <div class="cheat-subject-tabs" id="quizSubjectTabs">
+        <button class="cheat-tab-btn active" data-quiz-subject="all">📚 All Subjects</button>
+        <button class="cheat-tab-btn" data-quiz-subject="mathematics">📐 Math</button>
+        <button class="cheat-tab-btn" data-quiz-subject="physics">⚡ Physics</button>
+        <button class="cheat-tab-btn" data-quiz-subject="chemistry">🧪 Chemistry</button>
+        <button class="cheat-tab-btn" data-quiz-subject="biology">🧬 Biology</button>
+      </div>
+
+      <div class="quiz-body" id="quizBody">
+        <!-- Progress bar -->
+        <div class="quiz-progress-bar-wrap">
+          <div class="quiz-progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+        </div>
+
+        <div class="quiz-stats-header">
+          <span id="quizQuestionCounter">Question 1 of 10</span>
+          <span id="quizScoreCounter">Score: 0 / 0</span>
+        </div>
+
+        <!-- Question Box -->
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-subject-badge" id="quizSubjectBadge">📐 Mathematics</div>
+          <div class="quiz-question-text" id="quizQuestionText">Loading question...</div>
+
+          <div class="quiz-answer-reveal" id="quizAnswerReveal">
+            <div style="font-weight: 700; color: #10b981; margin-bottom: 0.4rem;">Model Answer:</div>
+            <div id="quizAnswerText">Click 'Show Answer' below to verify.</div>
+          </div>
+
+          <div class="quiz-actions">
+            <button class="btn btn-outline" id="btnRevealAnswer">
+              <span>👀 Show Answer</span>
+            </button>
+            <div id="quizEvaluationButtons" style="display: none; gap: 0.75rem;">
+              <button class="btn btn-outline" style="border-color: #ef4444; color: #ef4444;" id="btnMarkReview">
+                <span>🔄 Need Review</span>
+              </button>
+              <button class="btn btn-primary" style="background: #10b981; border-color: #10b981;" id="btnMarkGotIt">
+                <span>✅ Got It Right (+1)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quiz Completed Screen (Hidden by default) -->
+        <div class="quiz-completed-screen" id="quizCompletedScreen" style="display: none;">
+          <div style="font-size: 3.5rem; margin-bottom: 1rem;">🏆</div>
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 2rem; margin-bottom: 0.5rem;">Quiz Round Complete!
+          </h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+            Great job reinforcing your STEM concepts. Active recall is the proven method for long-term retention.
+          </p>
+          <div class="quiz-score-badge" id="quizFinalScoreBadge">Score: 8 / 10 (80%)</div>
+          <button class="btn btn-primary" id="btnRestartQuiz" style="margin-top: 1.5rem;">
+            <span>🔄 Practice Again</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Formula Cheat Sheet Modal
+       ========================================== -->
+  <div class="modal-overlay" id="cheatOverlay" role="dialog" aria-modal="true">
+    <div class="cheat-modal">
+      <div class="reader-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.1rem;">
+          <span>⚡</span>
+          <span>Quick Reference Formula Sheet</span>
+        </div>
+        <button class="btn-icon" id="btnCloseCheat">✕</button>
+      </div>
+
+      <div class="cheat-subject-tabs" id="cheatTabs">
+        <button class="cheat-tab-btn active" data-cheat-subject="mathematics">📐 Math</button>
+        <button class="cheat-tab-btn" data-cheat-subject="physics">⚡ Physics</button>
+        <button class="cheat-tab-btn" data-cheat-subject="chemistry">🧪 Chemistry</button>
+        <button class="cheat-tab-btn" data-cheat-subject="biology">🧬 Biology</button>
+      </div>
+
+      <div class="cheat-content-area" id="cheatContentArea">
+        <table class="cheat-table">
+          <thead>
+            <tr>
+              <th style="width: 35%;">Concept / Law</th>
+              <th>Formula / Notation</th>
+            </tr>
+          </thead>
+          <tbody id="cheatTableBody">
+            <!-- Rendered by app.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       Bookmarks Slide Drawer
+       ========================================== -->
+  <div class="drawer-overlay" id="drawerOverlay">
+    <aside class="side-drawer" id="bookmarkDrawer">
+      <div class="drawer-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.1rem;">
+          <span>🔖</span>
+          <span>My Saved Notes</span>
+        </div>
+        <button class="btn-icon" id="btnCloseBookmarks">✕</button>
+      </div>
+
+      <div class="drawer-body" id="bookmarksList">
+        <!-- Rendered by app.js -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- App Logic Scripts -->
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+
+</html>

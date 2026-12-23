@@ -1,0 +1,50 @@
+========================================================================
+             STUDY HUB - ANDROID ACCESS & MOBILE LINKS
+========================================================================
+
+Your Windows path:
+file:///C:/Users/MOUKTIK%20CHAKRABORTY/.gemini/antigravity-ide/scratch/study-hub/index.html
+
+Cannot be opened directly on Android because C: only exists on your PC.
+Here are your Android links and options:
+
+------------------------------------------------------------------------
+OPTION 1: OPEN OVER WI-FI (RECOMMENDED - LIVE LINK)
+------------------------------------------------------------------------
+Link for Android Chrome / Samsung Internet:
+👉  http://192.168.29.140:8080
+
+Steps:
+1. Make sure your Android phone is connected to the same Wi-Fi.
+2. Double-click "start-android-server.bat" on this PC.
+3. Open http://192.168.29.140:8080 in Chrome on your Android phone,
+   OR scan the QR code that appears on your screen!
+
+------------------------------------------------------------------------
+OPTION 2: INSTALL AS A NATIVE ANDROID APP (PWA)
+------------------------------------------------------------------------
+1. Once opened in Chrome on Android (via http://192.168.29.140:8080).
+2. Tap the 3 dots (⋮) at the top right of Chrome.
+3. Tap "Install app" or "Add to Home screen".
+4. Study Hub will now be installed as an Android app on your phone's
+   home screen with its custom icon!
+
+------------------------------------------------------------------------
+OPTION 3: OFFLINE ANDROID FILE (NO PC NEEDED)
+------------------------------------------------------------------------
+If you copy the entire "study-hub" folder to your Android phone's
+"Download" folder (via USB cable, Google Drive, or Nearby Share):
+
+Android local path:
+👉  file:///sdcard/Download/study-hub/index.html
+or tap "index.html" in the phone's "Files / My Files" app to open.
+
+------------------------------------------------------------------------
+OPTION 4: 100% FREE PERMANENT CLOUD LINK (ANYWHERE ON 4G/5G)
+------------------------------------------------------------------------
+To get a public link that works anywhere in the world:
+1. Open https://app.netlify.com/drop in your browser.
+2. Drag and drop this "study-hub" folder.
+3. You will receive a permanent HTTPS link (e.g. https://study-hub.netlify.app)
+   that you can open on any phone anywhere!
+========================================================================
